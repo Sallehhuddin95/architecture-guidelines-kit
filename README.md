@@ -10,7 +10,7 @@ It is meant to help you set up or improve another project by giving you:
 - shared security and API contract rules
 - ADR templates and baseline decisions
 - workflow documents
-- Copilot custom agents (`.github/agents/`) and opencode agents (`.opencode/agents/`)
+- Copilot custom agents (`.github/agents/`), opencode agents (`.opencode/agents/`), and Antigravity rules + skills (`.agents/`)
 
 It is not an application repo. It is a reference repo for standards, structure, and project governance.
 
@@ -31,9 +31,10 @@ This repo is split by purpose.
 - `specs/`: source-of-truth behavior and contract specifications
 - `.github/agents/`: Copilot custom agents that enforce or apply the guidance
 - `.opencode/`: opencode configuration and custom agents that enforce or apply the same guidance
+- `.agents/`: Antigravity rules (`.agents/rules/`) and skills (`.agents/skills/`) - no workflows directory (deprecated); each skill doubles as a `/<skill-name>` slash command
 - `.github/instructions/`: pointer stubs only, not the source of truth; they redirect to `docs/frontend/`, `docs/backend/`, and `docs/mobile/` and are not meant to be copied into target repos
 
-If you plan to use the custom agents, see `.github/agents/README.md` (Copilot) or `.opencode/README.md` (opencode) for when to use each one.
+If you plan to use the custom agents, see `.github/agents/README.md` (Copilot), `.opencode/README.md` (opencode), or `.agents/README.md` (Antigravity) for when to use each one.
 
 If you are new to this repo, start with `CONSTITUTION.md`, then `docs/architecture/`, then `docs/shared/`, then only the stack-specific folders you actually need.
 
@@ -115,7 +116,7 @@ Start with these groups:
 3. `docs/adr/`
 4. `specs/README.md`
 5. stack-specific docs from `docs/frontend/`, `docs/backend/`, and/or `docs/mobile/`
-6. `.github/agents/` and/or `.opencode/` if you use custom agents
+6. `.github/agents/`, `.opencode/`, and/or `.agents/` if you use custom agents
 
 Then adapt them immediately to the real stack, real boundaries, and real delivery style of the new repo.
 
@@ -233,9 +234,9 @@ config checks, and agent-sync drift detection on every pull request.
 
 ### Phase 6: Agents
 
-If the target repo uses custom agents, copy `.github/agents/` (Copilot) and/or `.opencode/` (opencode) and make sure the referenced docs also exist in the target repo.
+If the target repo uses custom agents, copy `.github/agents/` (Copilot), `.opencode/` (opencode), and/or `.agents/` (Antigravity) and make sure the referenced docs also exist in the target repo.
 
-Use `.github/agents/README.md` or `.opencode/README.md` as the quick selector for choosing the right agent per task.
+Use `.github/agents/README.md`, `.opencode/README.md`, or `.agents/README.md` as the quick selector for choosing the right agent per task.
 
 ---
 
@@ -289,7 +290,7 @@ Copy:
 - `docs/adr/`
 - `docs/workflow/`
 - `specs/README.md`
-- `.github/agents/` and `.opencode/`
+- `.github/agents/`, `.opencode/`, and `.agents/`
 
 Then tailor the content before feature delivery begins.
 

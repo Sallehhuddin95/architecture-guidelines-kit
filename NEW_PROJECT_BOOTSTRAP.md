@@ -10,7 +10,7 @@ Before copying anything, decide:
 
 - is the repo frontend only, backend only, mobile only, or some combination?
 - what framework and runtime will actually be used?
-- will the team use specs, ADRs, and custom agents (Copilot and/or opencode) from day one?
+- will the team use specs, ADRs, and custom agents (Copilot, opencode, and/or Antigravity) from day one?
 
 Do not copy guidance for stacks or workflows the project will not use.
 
@@ -33,6 +33,7 @@ Then add only what matches the project:
 - `docs/workflow/` if the team will actually follow workflow docs
 - `.github/agents/` if the repo will use Copilot custom agents
 - `.opencode/` if the repo will use opencode agents
+- `.agents/` if the repo will use Antigravity rules and skills
 
 ---
 
@@ -104,7 +105,7 @@ This is the point where the new repo starts using the guidance rather than just 
 
 If the team uses custom agents:
 
-- copy the relevant agent files from `.github/agents/` (Copilot) and/or `.opencode/` (opencode)
+- copy the relevant agent files from `.github/agents/` (Copilot), `.opencode/` (opencode), and/or `.agents/` (Antigravity)
 - make sure every referenced doc exists in the new repo
 - remove agents that do not match the project stack
 

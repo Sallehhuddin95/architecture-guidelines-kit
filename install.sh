@@ -236,7 +236,7 @@ main() {
     fi
 
     local include_agents include_workflow include_specs include_mobile include_adr_starters overwrite_existing
-    include_agents="$(read_yes_no "Include custom agents (Copilot and opencode)?" "$agents_default")"
+    include_agents="$(read_yes_no "Include custom agents (Copilot, opencode, and Antigravity)?" "$agents_default")"
     include_workflow="$(read_yes_no "Include workflow guides?" "$workflow_default")"
     include_specs="$(read_yes_no "Include spec templates and spec guides?" "true")"
     include_mobile="$(read_yes_no "Also include mobile (React Native/Expo) guidance?" "$mobile_default")"
@@ -382,20 +382,36 @@ main() {
         add_unique_path ".opencode/agents/refactor.md"
         add_unique_path ".opencode/agents/documentation.md"
 
+        # Antigravity (.agents/): rules + core SDD/role skills, physical files only.
+        add_unique_path ".agents/README.md"
+        add_unique_path ".agents/rules/constitution.md"
+        add_unique_path ".agents/skills/spec-propose/SKILL.md"
+        add_unique_path ".agents/skills/spec-plan/SKILL.md"
+        add_unique_path ".agents/skills/spec-tasks/SKILL.md"
+        add_unique_path ".agents/skills/spec-verify/SKILL.md"
+        add_unique_path ".agents/skills/system-architect/SKILL.md"
+        add_unique_path ".agents/skills/code-reviewer/SKILL.md"
+        add_unique_path ".agents/skills/test-runner/SKILL.md"
+        add_unique_path ".agents/skills/refactor-guide/SKILL.md"
+        add_unique_path ".agents/skills/doc-writer/SKILL.md"
+
         for framework in "${frontend_frameworks[@]}"; do
             case "$framework" in
                 nextjs)
                     add_unique_path ".github/agents/expert-nextjs-developer.agent.md"
                     add_unique_path ".opencode/agents/nextjs-architect.md"
+                    add_unique_path ".agents/skills/nextjs-architect/SKILL.md"
                     ;;
                 angular)
                     add_unique_path ".github/agents/expert-angular-developer.agent.md"
                     add_unique_path ".opencode/agents/angular-architect.md"
+                    add_unique_path ".agents/skills/angular-architect/SKILL.md"
                     ;;
             esac
         done
         if [ ${#frontend_frameworks[@]} -gt 0 ]; then
             add_unique_path ".github/instructions/FRONTEND_INSTRUCTIONS.md"
+            add_unique_path ".agents/rules/frontend-rules.md"
         fi
 
         for framework in "${backend_frameworks[@]}"; do
@@ -403,25 +419,31 @@ main() {
                 fastapi)
                     add_unique_path ".github/agents/expert-fastapi-developer.agent.md"
                     add_unique_path ".opencode/agents/fastapi-architect.md"
+                    add_unique_path ".agents/skills/fastapi-architect/SKILL.md"
                     ;;
                 django)
                     add_unique_path ".github/agents/expert-django-developer.agent.md"
                     add_unique_path ".opencode/agents/django-architect.md"
+                    add_unique_path ".agents/skills/django-architect/SKILL.md"
                     ;;
                 express)
                     add_unique_path ".github/agents/expert-express-developer.agent.md"
                     add_unique_path ".opencode/agents/express-architect.md"
+                    add_unique_path ".agents/skills/express-architect/SKILL.md"
                     ;;
             esac
         done
         if [ ${#backend_frameworks[@]} -gt 0 ]; then
             add_unique_path ".github/instructions/BACKEND_INSTRUCTIONS.md"
+            add_unique_path ".agents/rules/backend-rules.md"
         fi
 
         if [ "$include_mobile" = "true" ]; then
             add_unique_path ".github/agents/expert-react-native-developer.agent.md"
             add_unique_path ".opencode/agents/react-native-architect.md"
+            add_unique_path ".agents/skills/react-native-architect/SKILL.md"
             add_unique_path ".github/instructions/MOBILE_INSTRUCTIONS.md"
+            add_unique_path ".agents/rules/mobile-rules.md"
         fi
     fi
 

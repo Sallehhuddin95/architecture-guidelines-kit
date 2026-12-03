@@ -229,7 +229,7 @@ $setupLevel = Read-Choice -Prompt "How much guidance do you want?" -DefaultKey "
     @{ Key = "full"; Label = "Full governance setup" }
 )
 
-$includeAgents = Read-YesNo -Prompt "Include custom agents (Copilot and opencode)?" -Default ($setupLevel -eq "full")
+$includeAgents = Read-YesNo -Prompt "Include custom agents (Copilot, opencode, and Antigravity)?" -Default ($setupLevel -eq "full")
 $includeWorkflow = Read-YesNo -Prompt "Include workflow guides?" -Default ($setupLevel -eq "full")
 $includeSpecs = Read-YesNo -Prompt "Include spec templates and spec guides?" -Default $true
 $includeMobile = Read-YesNo -Prompt "Also include mobile (React Native/Expo) guidance?" -Default ($projectType -eq "mobile")
@@ -380,20 +380,36 @@ try {
         Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/refactor.md"
         Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/documentation.md"
 
+        # Antigravity (.agents/): rules + core SDD/role skills, physical files only.
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/README.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/rules/constitution.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/spec-propose/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/spec-plan/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/spec-tasks/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/spec-verify/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/system-architect/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/code-reviewer/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/test-runner/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/refactor-guide/SKILL.md"
+        Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/doc-writer/SKILL.md"
+
         foreach ($framework in $frontendFrameworks) {
             switch ($framework) {
                 "nextjs" {
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-nextjs-developer.agent.md"
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/nextjs-architect.md"
+                    Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/nextjs-architect/SKILL.md"
                 }
                 "angular" {
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-angular-developer.agent.md"
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/angular-architect.md"
+                    Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/angular-architect/SKILL.md"
                 }
             }
         }
         if ($frontendFrameworks.Count -gt 0) {
             Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/instructions/FRONTEND_INSTRUCTIONS.md"
+            Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/rules/frontend-rules.md"
         }
 
         foreach ($framework in $backendFrameworks) {
@@ -401,25 +417,31 @@ try {
                 "fastapi" {
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-fastapi-developer.agent.md"
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/fastapi-architect.md"
+                    Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/fastapi-architect/SKILL.md"
                 }
                 "django" {
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-django-developer.agent.md"
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/django-architect.md"
+                    Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/django-architect/SKILL.md"
                 }
                 "express" {
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-express-developer.agent.md"
                     Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/express-architect.md"
+                    Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/express-architect/SKILL.md"
                 }
             }
         }
         if ($backendFrameworks.Count -gt 0) {
             Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/instructions/BACKEND_INSTRUCTIONS.md"
+            Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/rules/backend-rules.md"
         }
 
         if ($includeMobile) {
             Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/agents/expert-react-native-developer.agent.md"
             Add-UniquePath -Paths $pathsToCopy -RelativePath ".opencode/agents/react-native-architect.md"
+            Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/skills/react-native-architect/SKILL.md"
             Add-UniquePath -Paths $pathsToCopy -RelativePath ".github/instructions/MOBILE_INSTRUCTIONS.md"
+            Add-UniquePath -Paths $pathsToCopy -RelativePath ".agents/rules/mobile-rules.md"
         }
     }
 

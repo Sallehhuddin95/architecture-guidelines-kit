@@ -2,7 +2,7 @@
 
 This file is the root entry point for coding assistants that read
 `AGENTS.md` natively (Cursor, Claude Code, Windsurf, GitHub Copilot,
-OpenCode). It binds agent behavior to this repository's governance.
+OpenCode, Antigravity). It binds agent behavior to this repository's governance.
 It creates no new policy: it points at the existing sources of truth.
 
 ## 1. Authority Hierarchy (Strict Order of Precedence)
@@ -15,7 +15,7 @@ When instructions or patterns conflict, follow this exact precedence order:
 4. `docs/backend/`, `docs/frontend/`, `docs/mobile/` (Stack-specific implementation conventions)
 5. `specs/` (Feature, API, database, UI, and acceptance specifications)
 6. `docs/workflow/` (Operational engineering workflows)
-7. `.github/agents/` and `.opencode/agents/` (Role definitions - must enforce rules 1-6, never invent competing policies)
+7. `.github/agents/`, `.opencode/agents/`, and `.agents/skills/` (Role definitions - must enforce rules 1-6, never invent competing policies)
 
 ## 2. Mandatory Spec-Driven Workflow
 
