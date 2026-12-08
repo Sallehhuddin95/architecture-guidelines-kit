@@ -76,9 +76,35 @@ bash <(curl -sL https://raw.githubusercontent.com/Sallehhuddin95/architecture-gu
 The script will:
 
 1. download and run itself from the guidelines repo
-2. ask a few setup questions
-3. copy only the matching files into the current project
-4. print a summary of what was installed and what to read first
+2. ask a few setup questions (or reuse saved choices from `.guidelines-kit.json`)
+3. copy or sync only the matching files file-by-file into the current project
+4. save your selections in `.guidelines-kit.json` and print a summary (`Added`, `Updated`, `Unchanged`, `Skipped`)
+
+### Pulling Guideline Updates
+
+When this repository receives new guidelines, run the same install command from the target project root:
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/Sallehhuddin95/architecture-guidelines-kit/main/install.ps1 | iex
+```
+
+Linux or macOS (bash):
+
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/Sallehhuddin95/architecture-guidelines-kit/main/install.sh)
+```
+
+- If `.guidelines-kit.json` exists in the project, the installer shows your saved configuration and defaults to **Update guidelines using saved settings** (no need to re-answer every prompt).
+- If `.guidelines-kit.json` does not exist yet (for projects installed before manifest support), pick **Update existing guidelines in this repo** once; your choices will be saved for future updates.
+- Directory-based guidance (`docs/architecture/`, `docs/shared/`, `docs/workflow/`, `specs/`, etc.) is synced file-by-file so brand-new upstream files are added and existing project-specific files (such as your feature specs or custom ADRs) are left intact.
+- After an update, run `git diff` in the target project to review upstream changes and keep any project-specific edits.
+
+Non-interactive 1-command update (when `.guidelines-kit.json` already exists):
+
+- PowerShell: `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Sallehhuddin95/architecture-guidelines-kit/main/install.ps1))) -Update` (or `powershell -File install.ps1 -Update`)
+- bash: `UPDATE=1 bash <(curl -sL https://raw.githubusercontent.com/Sallehhuddin95/architecture-guidelines-kit/main/install.sh)` (or `bash install.sh --update`)
 
 If you prefer not to run a remote script directly, the manual alternative for Windows is:
 
